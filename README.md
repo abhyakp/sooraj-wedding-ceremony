@@ -1,0 +1,91 @@
+# Sooraj & Sivakami — Wedding Invitation Website
+
+A minimal Kerala-traditional digital invitation for the wedding ceremony only on **Sunday, 31 January 2027**: Muhurtham 10:30 AM – 11:20 AM at KKMS Auditorium, Valavanangadi, Padiyoor.
+
+Built with plain **HTML5, CSS3 and vanilla JavaScript**: no frameworks, no build step, no dependencies besides Google Fonts.
+
+```
+wedding-invitation/
+├── index.html            # the invitation (all 13 sections, SEO + Open Graph + Event JSON-LD)
+├── css/style.css         # mobile-first styles, animations, Kasavu borders
+├── js/script.js          # countdowns, back-to-top, scroll reveal
+├── assets/
+│   ├── images/og-image.jpg   # 1200×630 social-share image (WhatsApp/Facebook)
+│   ├── icons/                # favicon.svg, favicon-32, apple-touch-icon, 192/512 icons
+├── 404.html  robots.txt  sitemap.xml  site.webmanifest
+└── README.md
+```
+
+## Event details (checked against the printed card)
+
+| | |
+|---|---|
+| Groom | Sooraj, son of Mrs. Rajeswari S. & Mr. Sureshkumar C. K., Chenganikkattu Pisharam, Chalakudy, Thrissur – 680 307 |
+| Bride | Sivakami, daughter of Mrs. Deepa Sajan & Mr. Sajan T. N., Thayeri House, Aripalam, Thrissur |
+| Date | Sunday, 31 January 2027 (1202 Makaram 17) |
+| Wedding / Muhurtham | 10:30 AM – 11:20 AM, KKMS Auditorium, Valavanangadi, Padiyoor |
+| Sharing the happiness | Swathy C. S. |
+
+> The bride's name is spelled **Sivakami** on the printed card and is used that way throughout the site.
+
+## Run locally
+
+Any static server works. From this folder:
+
+```bash
+python -m http.server 8080      # then open http://localhost:8080
+# or
+npx serve .
+```
+
+You can also open `index.html` directly.
+
+## Before you share the link (important)
+
+1. **Live address.** The site is published with GitHub Pages at <https://abhyakp.github.io/sooraj-wedding-ceremony/>. This address is set in `index.html` (canonical, `og:url`, `og:image`, `twitter:image`, JSON-LD), `robots.txt`, `sitemap.xml` and the links in `404.html`. If you move to a custom domain, replace it in those files.
+2. Deploy, then paste the link into a WhatsApp chat with yourself to check the preview. WhatsApp caches previews, so set the domain before sending the link widely.
+   You can also test it in the [Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/).
+
+## Deploy (free options)
+
+- **Netlify**: drag the `wedding-invitation` folder onto <https://app.netlify.com/drop>. `404.html` is picked up automatically.
+- **GitHub Pages**: push the folder contents to a repo, then go to Settings → Pages → deploy from branch (root).
+- **Cloudflare Pages / Vercel**: create a project, use no build command, and set the output directory to `/`.
+- **Any shared hosting**: upload the files to `public_html` (or similar) over FTP.
+
+Serve over **HTTPS**.
+
+## Countdowns and timezone
+
+`js/script.js` defines both targets in India Standard Time (fixed UTC+05:30) and converts them to absolute UTC timestamps. The visitor's own timezone has no effect.
+
+- Wedding: 31 Jan 2027, 10:30 AM IST. During the Muhurtham (until 11:20) it shows a "happening now" message, then a "now married" message.
+
+Numbers never go negative.
+
+## Privacy / search engines
+
+The page is indexable by default and includes title, description, Open Graph, Event structured data, a sitemap and robots.txt. It also lists family names and home addresses. To keep it out of Google while still sharing by link:
+
+- add `<meta name="robots" content="noindex">` to the `<head>` of `index.html`, and
+- leave `robots.txt` as **Allow** so crawlers can see the noindex tag. WhatsApp and Facebook previews will still work.
+
+## Customising
+
+- **Colours and fonts**: CSS variables at the top of `css/style.css`.
+- **Text**: everything is plain HTML in `index.html`. Edit the bride/groom names in the hero, couple, closing, `<title>`/meta tags and the JSON-LD, and the countdown messages in `js/script.js`.
+- **Couple photo**: the fixed background uses `assets/images/couple-720.webp`, `couple-1200.webp`, `couple-1200.jpg` (fallback) and `couple-blur.jpg` (blurred fill on wide screens). To change the photo, replace these files at the same names. The see-through sections (opening, wedding ceremony, family blessings) carry the `see-through` class.
+- **Share image**: replace `assets/images/og-image.jpg` with any 1200×630 JPG.
+
+## Accessibility and performance notes
+
+- Semantic sections with a single `<h1>`, a skip link, labelled controls. Keyboard focus is visible and touch targets are at least 44 px.
+- `prefers-reduced-motion` disables animations and smooth scrolling.
+- All illustrations are inline SVG (no image downloads above the fold). Total page weight excluding fonts is about 70 KB.
+
+## Launch checklist
+
+- [ ] Decide index vs. `noindex`
+- [ ] Open on a phone and test Get Directions
+- [ ] Check the WhatsApp/Facebook link preview
+- [ ] Optional: submit `sitemap.xml` in Google Search Console and Bing Webmaster Tools, and add analytics (GA4/Plausible) if wanted. No IDs are included.
